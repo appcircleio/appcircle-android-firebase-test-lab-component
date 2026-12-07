@@ -12,3 +12,13 @@ Required Input Variables
 Optional Input Variables
 - `$AC_FIREBASE_TEST_TYPE`: Specifies the firebase test type. Defaults to `robo`
 - `$AC_FIREBASE_EXTRA_ARGS`: Specifies extra arguments
+
+## Running tests
+
+Requires [RSpec](https://rspec.info) gem and Ruby standard library (Coverage). No Gemfile or Bundler needed.
+
+```bash
+ruby test/test_main.rb
+```
+
+The tests never call the real `gcloud` or `gsutil`: script-level tests put stub executables first on `PATH` inside a temp directory. A coverage report is printed at the end of each run.

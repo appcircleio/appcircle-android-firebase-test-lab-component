@@ -6,14 +6,6 @@ def get_env_variable(key)
 	return (ENV[key] == nil || ENV[key] == "") ? nil : ENV[key]
 end
 
-project_id = get_env_variable("AC_FIREBASE_PROJECT_ID") || abort('Missing project id property.')
-key_file = get_env_variable("AC_FIREBASE_KEY_FILE") || abort('Missing firebase key file.')
-output_folder = get_env_variable("AC_OUTPUT_DIR") || abort('Missing AC_OUTPUT_DIR variable.')
-bucket_name = get_env_variable("AC_FIREBASE_BUCKET_NAME")
-apk_path = get_env_variable("AC_APK_PATH")
-test_apk_path = get_env_variable("AC_TEST_APK_PATH")
-test_type = get_env_variable("AC_FIREBASE_TEST_TYPE") || "robo"
-
 def run_command(command)
     puts "@@[command] #{command}"
     status = nil
@@ -35,6 +27,16 @@ def run_command(command)
     end
     return stdout_str
 end
+
+if __FILE__ == $PROGRAM_NAME
+
+project_id = get_env_variable("AC_FIREBASE_PROJECT_ID") || abort('Missing project id property.')
+key_file = get_env_variable("AC_FIREBASE_KEY_FILE") || abort('Missing firebase key file.')
+output_folder = get_env_variable("AC_OUTPUT_DIR") || abort('Missing AC_OUTPUT_DIR variable.')
+bucket_name = get_env_variable("AC_FIREBASE_BUCKET_NAME")
+apk_path = get_env_variable("AC_APK_PATH")
+test_apk_path = get_env_variable("AC_TEST_APK_PATH")
+test_type = get_env_variable("AC_FIREBASE_TEST_TYPE") || "robo"
 
 test_params = "--type=#{test_type}"
 result_dir = SecureRandom.hex
@@ -59,3 +61,5 @@ unless bucket_name.nil?
 end
 
 exit 0
+
+end # if __FILE__ == $PROGRAM_NAME
